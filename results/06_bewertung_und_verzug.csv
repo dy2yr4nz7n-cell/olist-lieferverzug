@@ -1,0 +1,6 @@
+verzug_bucket,bestellungen_mit_bewertung,mittlere_bewertung,pct_schlechte_bewertung
+1_puenktlich_oder_frueher,89443,4.29,9.23
+2_1_bis_3_tage,1852,3.29,32.18
+3_4_bis_7_tage,1748,2.11,67.56
+4_8_bis_14_tage,1446,1.67,80.08
+5_mehr_als_14_tage,1335,1.73,78.2
