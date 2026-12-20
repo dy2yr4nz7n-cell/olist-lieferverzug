@@ -52,6 +52,12 @@ scripts/
   run_sql.py      Views anlegen, alle Abfragen ausführen, CSV und Markdown schreiben
   verify.py       Plausibilitätsprüfungen auf den Ergebnissen
 results/          erzeugte Tabellen, eingecheckt als Beleg
+dashboard/
+  build_data.py   liest results/ und schreibt data.js für die Seite
+  index.html      Dashboard-Seite, keine externen Skripte außer Webfonts
+  styles.css      Layout und Farben
+  app.js          Diagramme als SVG, Tabelle, Umschalter
+  data.js         erzeugte Daten (nicht von Hand ändern)
 ```
 
 Die Abfragen kennen keine Dateipfade, nur Views. Der Runner legt sie an:
@@ -90,6 +96,16 @@ Mit `make all` laufen Ausführung und Prüfung zusammen. Für den offiziellen Be
 | `results/06_bewertung_und_verzug.csv` | 5 Verzugsbuckets | 4,29 gegen 1,67 Bewertung |
 | `results/checks/10_datenqualitaet.csv` | 20 Prüfungen | 775 Bestellungen ohne Position, 610 Produkte ohne Kategorie |
 
+## Dashboard
+
+Die Seite in `dashboard/` zeigt die Ergebnisse aus `results/` als eine statische Ansicht: Kennzahlen, Verspätungsquote über 20 Monate gegen den Anteil verspäteten Warenwerts, Bundesstaaten mit Umschalter zwischen Top 8 und allen 24, Produktkategorien, Bewertung nach Verzugstagen, sortierbare Verkäuferliste und die Datenqualitätsprüfungen.
+
+```bash
+python3 dashboard/build_data.py         # liest results/, schreibt dashboard/data.js
+```
+
+Danach `dashboard/index.html` im Browser öffnen, ein Webserver ist nicht nötig. Die Seite enthält keine Abfragen und keine Rohdaten, nur die eingecheckten Aggregate. Wird `results/` neu erzeugt, muss `build_data.py` erneut laufen.
+
 ## Grenzen
 
 - Reine Beobachtungsdaten. Die Aussage "Verspätung senkt die Bewertung" ist ein Zusammenhang, kein Beweisschluss: unzufriedene Kunden bewerten möglicherweise auch unabhängig von der Lieferung schlechter.
@@ -102,4 +118,4 @@ Mit `make all` laufen Ausführung und Prüfung zusammen. Für den offiziellen Be
 
 1. Zusage versus tatsächliche Lieferzeit je Staat über die Zeit, um zu prüfen, ob die Zusage mitgewandert ist.
 2. Verkäufer- und Versandpartner-Merkmale in ein einfaches Modell, um Verspätungsrisiko je Bestellung vorherzusagen und mit dem Kostenmodell aus Projekt C zu verbinden.
-3. Dashboard: eine Seite mit Verzugsquote im Zeitverlauf, Top-Staaten, Kategorien und Warenwert-Anteil.
+3. Dashboard um eine Staat-Zeit-Sicht und einen Verkäuferfilter erweitern, damit die Ausreißer prüfbar bleiben.

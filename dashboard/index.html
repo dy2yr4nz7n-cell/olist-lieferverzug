@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Olist Lieferperformance — Dashboard</title>
+    <meta
+      name="description"
+      content="Dashboard zu Lieferverzug und Umsatzrisiko auf dem Olist-E-Commerce-Datensatz: Verspätungsquote, Bundesstaaten, Kategorien, Bewertungen."
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt</a>
+
+    <header class="topbar">
+      <div class="topbar-title">
+        <p class="eyebrow">Projekt A · SQL</p>
+        <h1>Olist Lieferperformance</h1>
+        <p class="sub">Verspätungen, Regionen, Kategorien, Bewertungen</p>
+      </div>
+      <div class="topbar-meta">
+        <p><span class="chip">CC BY-NC-SA 4.0</span></p>
+        <p class="meta-line">Stand <time>20.12.2026</time></p>
+        <a class="link" id="repo-link" href="https://github.com/dy2yr4nz7n-cell/olist-lieferverzug" target="_blank" rel="noopener">Repo und Methode</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="kpi-grid" id="kpis" aria-label="Kennzahlen"></section>
+
+      <div class="board">
+        <section class="card card-wide card-monat" aria-labelledby="h-monate">
+          <div class="card-head">
+            <div>
+              <h2 id="h-monate">Monatsverlauf</h2>
+              <p class="card-sub">Anteil verspäteter Bestellungen und verspäteten Warenwerts, in %</p>
+            </div>
+            <ul class="legend" aria-hidden="true">
+              <li><span class="key key-solid"></span>Bestellungen</li>
+              <li><span class="key key-dash"></span>Warenwert</li>
+            </ul>
+          </div>
+          <div class="chart" id="chart-monate"></div>
+          <p class="note">2017-01 bis 2018-08. Randmonate des Datensatzes sind unvollständig und ausgeschlossen.</p>
+        </section>
+
+        <section class="card card-staaten" aria-labelledby="h-staaten">
+          <div class="card-head">
+            <div>
+              <h2 id="h-staaten">Bundesstaaten der Kunden</h2>
+              <p class="card-sub">Verspätungsquote, ab 100 Bestellungen</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Anzahl der Bundesstaaten">
+              <button type="button" id="btn-staaten-top" aria-pressed="true">Top 8</button>
+              <button type="button" id="btn-staaten-alle" aria-pressed="false">Alle 24</button>
+            </div>
+          </div>
+          <div class="chart" id="chart-staaten"></div>
+          <p class="note" id="note-staaten">Linie markiert den Gesamtschnitt von 6,77 %.</p>
+        </section>
+
+        <section class="card card-wide" aria-labelledby="h-kategorien">
+          <div class="card-head">
+            <div>
+              <h2 id="h-kategorien">Produktkategorien</h2>
+              <p class="card-sub">Höchste Verspätungsquote, ab 100 Bestellungen</p>
+            </div>
+          </div>
+          <div class="chart" id="chart-kategorien"></div>
+          <p class="note" id="note-kategorien"></p>
+        </section>
+
+        <section class="card" aria-labelledby="h-bewertung">
+          <div class="card-head">
+            <div>
+              <h2 id="h-bewertung">Bewertung nach Verzug</h2>
+              <p class="card-sub">Anteil Noten 1 bis 2, daneben die mittlere Note</p>
+            </div>
+          </div>
+          <div class="barlist" id="list-bewertung"></div>
+          <p class="note">Bestellungen mit Bewertung, Verzugstage gegenüber der angekündigten Lieferung.</p>
+        </section>
+
+        <section class="card card-full" aria-labelledby="h-verkaeufer">
+          <div class="card-head">
+            <div>
+              <h2 id="h-verkaeufer">Auffällige Verkäufer</h2>
+              <p class="card-sub">25 höchste Verspätungsquoten, ab 50 gelieferten Bestellungen</p>
+            </div>
+            <p class="card-sub card-sub-right">Sortierung über die Spaltenköpfe</p>
+          </div>
+          <div class="table-wrap" id="table-verkaeufer"></div>
+          <p class="note">Kleine Fallzahlen: die Liste ist ein Prüfauftrag, keine Bewertung einzelner Händler.</p>
+        </section>
+
+        <section class="card card-full" aria-labelledby="h-checks">
+          <div class="card-head">
+            <div>
+              <h2 id="h-checks">Datenqualität</h2>
+              <p class="card-sub">Prüfungen aus <code>sql/checks/10_datenqualitaet.sql</code></p>
+            </div>
+          </div>
+          <details class="checks">
+            <summary>20 Prüfungen anzeigen</summary>
+            <div class="table-wrap" id="table-checks"></div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Quelle: Brazilian E-Commerce Public Dataset by Olist, Lizenz CC BY-NC-SA 4.0. Werte aus
+        <code>results/</code>, Rohdaten nicht im Repo.
+      </p>
+      <p class="foot-links">
+        <a class="link" href="https://www.kaggle.com/olistbr/brazilian-ecommerce/home" target="_blank" rel="noopener">Datensatz</a>
+        <a class="link" href="https://doi.org/10.34740/kaggle/dsv/195341" target="_blank" rel="noopener">DOI</a>
+        <a class="link" id="foot-repo" href="https://github.com/dy2yr4nz7n-cell/olist-lieferverzug" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </footer>
+
+    <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
