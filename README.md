@@ -18,6 +18,10 @@ Angekündigte Lieferzeiten zuerst für die Staaten mit zweistelliger Verspätung
 
 Brazilian E-Commerce Public Dataset by Olist, rund 100.000 Bestellungen von 2016 bis 2018 aus brasilianischen Marktplätzen, neun CSV-Dateien ([Kaggle](https://www.kaggle.com/olistbr/brazilian-ecommerce/home), [DOI](https://doi.org/10.34740/kaggle/dsv/195341)). Lizenz **CC BY-NC-SA 4.0**: Namensnennung, nicht-kommerziell, Weitergabe unter gleicher Lizenz. Rohdaten liegen deshalb nicht im Repo, siehe `data/README.md`.
 
+## Weitergabe
+
+Die SQL-Abfragen und Skripte dürfen als Vorlage verwendet und verändert werden. Die Tabellen in `results/` sind abgeleitete Daten des Olist-Datensatzes und stehen deshalb ebenfalls unter CC BY-NC-SA 4.0: Namensnennung, nicht-kommerzielle Nutzung, Weitergabe unter gleicher Lizenz. Diese Einschätzung ist keine Rechtsberatung, sondern die konservative Lesart der Dataset-Lizenz.
+
 ## Definitionen
 
 | Begriff | Definition |
